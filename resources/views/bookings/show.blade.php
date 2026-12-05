@@ -73,6 +73,22 @@
                     <span class="text-slate-500">Payment Status</span>
                     <strong>{{ ucfirst($booking->payment_status) }}</strong>
                 </div>
+                @if ($booking->payment_status === 'unpaid')
+                    <div class="mt-6 text-center">
+                        <p class="text-slate-500 mb-3">
+                            Have you entered your M-Pesa PIN? Check your payment status below.
+                        </p>
+
+                        <button
+                            type="button"
+                            id="confirmPayment"
+                            class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-lg font-semibold">
+                            Confirm Payment
+                        </button>
+
+                        <p id="paymentMessage" class="mt-3 text-sm text-slate-600"></p>
+                    </div>
+                @endif
 
             </div>
 

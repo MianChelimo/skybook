@@ -79,32 +79,44 @@
             Passenger Seat Selection
         </h2>
 
-        <!-- Passenger tabs -->
-        <div class="flex flex-wrap gap-3 mb-6">
+        <!-- Passenger selection instructions -->
+                <div class="mb-4">
+                    <h3 class="text-lg font-bold text-gray-800">
+                        Select a passenger
+                    </h3>
 
-            @foreach ($passengers as $index => $passenger)
+                    <p class="text-sm text-gray-600 mt-1">
+                        Click on a passenger's name below to select them, then choose
+                        an available seat from the seating layout.
+                    </p>
+                </div>
 
-                    <button
-                        type="button"
-                        onclick="showPassenger({{ $index }})"
-                        id="tab-{{ $index +1 }}"
-                        class="passenger-tab px-4 py-3 rounded-lg border font-semibold">
+                    <!-- Passenger tabs -->
+                    <div class="flex flex-wrap gap-3 mb-6">
 
-                       <span>
-                            {{ $passenger['first_name'] }}
-                            {{ $passenger['last_name'] }}
-                        </span>
+                        @foreach ($passengers as $index => $passenger)
 
-                        <span
-                            id="check-{{ $index }}"
-                            class="ml-2 text-green-600 font-bold hidden">
-                            ✓
-                        </span>
-                    </button>
+                            <button
+                                type="button"
+                                onclick="showPassenger({{ $index }})"
+                                id="tab-{{ $index + 1 }}"
+                                class="passenger-tab px-4 py-3 rounded-lg border font-semibold">
 
-                @endforeach
+                                <span>
+                                    {{ $passenger['first_name'] }}
+                                    {{ $passenger['last_name'] }}
+                                </span>
 
-        </div>
+                                <span
+                                    id="check-{{ $index }}"
+                                    class="ml-2 text-green-600 font-bold hidden">
+                                    ✓
+                                </span>
+                            </button>
+
+                        @endforeach
+
+                    </div>
 
         @foreach ($passengers as $index => $passenger)
 

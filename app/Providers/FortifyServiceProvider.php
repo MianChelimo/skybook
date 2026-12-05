@@ -9,8 +9,10 @@ use Laravel\Fortify\Actions\EnsureLoginIsNotThrottled;
 use Laravel\Fortify\Actions\PrepareAuthenticatedSession;
 use Laravel\Fortify\Contracts\RedirectsIfTwoFactorAuthenticatable;
 use Laravel\Fortify\Features;
+use Laravel\Fortify\Contracts\LoginViewResponse;
 
-
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
 use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
 use App\Actions\Fortify\UpdateUserPassword;
@@ -31,6 +33,15 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
+        $this->app->singleton(LoginViewResponse::class, function () {
+    return new class implements LoginViewResponse {
+        public function toResponse($request)
+        {
+            return response()->view('admin.login');
+        }
+    };
+});
+
         $this->app->singleton(RegisterResponse::class, function () {
             return new class implements RegisterResponse {
                 public function toResponse($request)
@@ -53,19 +64,28 @@ class FortifyServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        // Display the login and registration pages.
         Fortify::loginView(function () {
-            return view('auth.login');
-        });
+    return redirect()->route('admin.login');
+});
 
-        Fortify::registerView(function () {
-            return view('auth.register');
-        });
-        Fortify::redirects('login', '/dashboard');
+
+    Fortify::authenticateUsing(function (Request $request) {
+
+    $user = User::where('email', $request->email)->first();
+
+    if (
+        $user &&
+        $user->role === 'admin' &&
+        Hash::check($request->password, $user->password)
+    ) {
+        return $user;
+    }
+
+    return null;
+});
         
-
-
-
+        Fortify::redirects('login', '/admin/');
+        
 
         // Configure Fortify user actions.
         Fortify::createUsersUsing(CreateNewUser::class);

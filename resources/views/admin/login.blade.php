@@ -1,18 +1,19 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | SkyBook</title>
+    <title>Admin Login | SkyBook</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
     <main class="auth-container">
         <div class="auth-card">
-            <h1 class="auth-title">Welcome Back</h1>
+            <h1 class="auth-title">SkyBook Admin</h1>
             <p class="auth-description">
-                Log in to your SkyBook account to manage your journeys.
+                Sign in to access the administration dashboard.
             </p>
 
             @if ($errors->any())
@@ -31,7 +32,7 @@
 
                 <div>
                     <label for="email" class="auth-label">
-                        Email address
+                        Admin Email
                     </label>
                     <input
                         id="email"
@@ -73,18 +74,11 @@
                 </div>
 
                 <button type="submit" class="auth-button">
-                    Log In
+                    Admin Sign In
                 </button>
             </form>
 
-            <p class="mt-6 text-center text-gray-600">
-                Don't have an account?
-                <a href="{{ route('register') }}" class="auth-link">
-                    Create an account
-                </a>
-            </p>
-
-            <p class="mt-4 text-center">
+            <p class="mt-6 text-center">
                 <a href="{{ url('/') }}" class="auth-link">
                     Back to SkyBook
                 </a>

@@ -16,10 +16,7 @@
                 SkyBook
             </a>
 
-            <a href="{{ route('dashboard') }}"
-               class="rounded-lg bg-white px-4 py-2 font-semibold text-blue-950">
-                Dashboard
-            </a>
+            
         </div>
     </nav>
 

@@ -26,8 +26,12 @@ class Booking extends Model
     {
         return $this->belongsTo(Flight::class);
     }
-    public function passengers()
+    public function bookingPassengers()
     {
         return $this->hasMany(BookingPassenger::class);
+    }
+    public function payments()
+    {
+        return $this->hasMany(Payment::class);
     }
 }

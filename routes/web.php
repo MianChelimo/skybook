@@ -20,11 +20,13 @@ Route::get('/', function () {
 Route::get('/flights/search', [FlightController::class, 'search'])
 
     ->name('flights.search');
+    // Flight city autocomplete
+Route::get('/flights/cities', [FlightController::class, 'cities'])
+    ->name('flights.cities');
+    //departure calendar availability
+ Route::get('/flights/departure-calendar', [FlightController::class, 'departureCalendar'])
+    ->name('flights.departure-calendar');   
 
-    // after registration, redirect to login page
-Route::get('/register/success', function () {
-    return view('auth.register-success');
-})->name('register.success');
 
 // Dashboard after login
 Route::get('/dashboard', function () {
@@ -45,14 +47,19 @@ Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $requ
 })->middleware(['auth', 'signed', 'throttle:6,1'])
     ->name('verification.verify');
 
-// Resend verification email
-//
-
 // Administrator section
+Route::get('/admin/login', function () {
+    return view('admin.login');
+})->middleware('guest')->name('admin.login');
+
+
+// protected admin routes
+
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
     ->name('admin.')
     ->group(function () {
+        
 
         Route::get('/', function () {
             return view('admin.dashboard');
@@ -61,7 +68,7 @@ Route::middleware(['auth', 'admin'])
         Route::resource('flights', AdminFlightController::class);
     });
 // Customer booking routes
-Route::middleware('auth')->group(function () {
+Route::group( [],function () {
     // passenger details page
     Route::get('/flights/{flight}/book', [BookingController::class, 'create'])
         ->name('bookings.create');
@@ -83,13 +90,26 @@ Route::post('/flights/{flight}/book/confirm', [BookingController::class, 'store'
     //display confirmed booking details
     Route::get('/bookings/{booking}', [BookingController::class, 'show'])
         ->name('bookings.show');
-        
+
         Route::post('/flights/{flight}/book/passengers', [BookingController::class, 'storePassengers'])
     ->name('bookings.passengers.store');
         // available flights
     Route::get('/available-flights', [FlightController::class, 'available'])
-    ->name('flights.available');    
-});
+    ->name('flights.available');  
+    // initiating payment
+    Route::post('/flights/{flight}/book/payment', [BookingController::class, 'initiatePayment'])
+    ->name('bookings.payment');
+    // Check payment status
+Route::get('/bookings/{booking}/payment-status', [BookingController::class, 'paymentStatus'])
+    ->name('bookings.payment.status');
+  
+// Display booking receipt
+Route::get('/bookings/{booking}/receipt', [BookingController::class, 'receipt'])
+    ->name('bookings.receipt');
+}); 
+    // mpesa callback - safaricom must access without logging in
+    Route::post('/mpesa/callback', [BookingController::class, 'mpesaCallback'])
+    ->name('mpesa.callback');
 
 
 

@@ -44,3 +44,63 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+@keyframes skybook-plane-fly {
+    0% {
+        transform: translateX(-450px) translateY(0) rotate(-8deg);
+        opacity: 0;
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    92% {
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(110vw) translateY(-12vh) rotate(-8deg);
+        opacity: 0;
+    }
+}
+
+.skybook-plane {
+    position: absolute;
+    top: 60%;
+    left: 0;
+    width: 400px;
+    z-index: 2;
+    pointer-events: none;
+    animation: skybook-plane-fly 22s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skybook-plane {
+        animation: none;
+        display: none;
+    }
+}
+/* SkyBook hero parallax effect */
+.skybook-parallax {
+    background-size: 200% 100% !important;
+    background-position: 0% 50%;
+    animation: skybook-panorama 35s ease-in-out infinite alternate;
+    will-change: background-position;
+}
+
+@keyframes skybook-panorama {
+    from {
+        background-position: 0% 50%;
+    }
+
+    to {
+        background-position: 100% 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skybook-parallax {
+        animation: none;
+    }
+}

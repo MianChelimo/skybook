@@ -146,23 +146,48 @@
     <div class="flex flex-col sm:flex-row justify-between gap-4">
 
         <a href="{{ route('bookings.seats', $flight) }}"
-           class="px-6 py-3 border border-slate-500 rounded-lg text-center hover: bg-slate-600 text-black">
+           class="px-6 py-3 border border-slate-500 rounded-lg text-center hover:bg-slate-600 text-black">
 
             Change Seats
         </a>
 
-        <button
-            type="button"
-            disabled
-            class="bg-slate-400 text-white px-8 py-3 rounded-lg font-semibold cursor-not-allowed">
-            Proceed to Payment
-        </button>
-
     </div>
 
-    <p class="text-center text-sm text-slate-500 mt-4">
-        Payment integration will be activated in the next stage.
-    </p>
+          
+<form action="{{ route('bookings.payment', $flight) }}" method="POST" class="mt-6">
+    @csrf
+
+    <div class="mb-4">
+        <label for="phone_number" class="block text-sm font-medium text-slate-700 mb-2">
+            M-Pesa Phone Number
+        </label>
+
+        <input
+            type="tel"
+            name="phone_number"
+            id="phone_number"
+            placeholder="2547XXXXXXXX"
+            value="{{ old('phone_number') }}"
+            required
+            class="w-full border border-slate-300 rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 focus:outline-none"
+        >
+
+        @error('phone_number')
+            <p class="text-red-600 text-sm mt-1">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <button
+        type="submit"
+        class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold">
+        Proceed to Payment
+    </button>
+</form>
+
+<p class="text-center text-sm text-slate-500 mt-4">
+    You will receive an M-Pesa payment prompt on your phone.
+</p>
+
 
 </main>
 

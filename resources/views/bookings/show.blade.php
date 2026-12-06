@@ -94,7 +94,7 @@
 
             <a href="{{ route('dashboard') }}"
                class="block text-center bg-blue-600 text-white p-3 rounded-lg mt-6">
-                Return to Dashboard
+                Back to Skybook
             </a>
 
         </div>
